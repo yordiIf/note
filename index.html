@@ -1,33 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+    <meta charset="UTF-8">
+    <title>Client API PHP</title>
 </head>
 <body>
+    <h3>Daftar Pengguna</h3>
+    <ul id="daftar-user">Memuat data...</ul>
 
-  <div style="
-    max-width: 1200px; 
-    border: 1px solid black;
-    border-radius: 5px; 
-    margin: 0 auto;
-    padding: 5px 20px;
-  ">
+    <script>
+        // Panggil endpoint PHP
+        fetch('https://apiexample.infinityfree.io/')
+            .then(response => {
+                // Pastikan status HTTP sukses (200-299)
+                if (!response.ok) {
+                    throw new Error('Gagal mengambil data: ' + response.status);
+                }
+                // Ubah respons JSON menjadi objek/array JavaScript
+                return response.json();
+            })
+            .then(hasil => {
+                const listEl = document.getElementById('daftar-user');
+                listEl.innerHTML = ''; // Kosongkan teks "Memuat data..."
 
-    <h2>Khaan dinosaur</h2>
-    <p>
-      Khaan was a carnivore/omnivore. It lived in the Cretaceous period and inhabited Asia. 
-      Its fossils have been found in places such as Ömnögovi (Mongolia). 
-    </p>
-    <figure>
-      <img src="source/Khaan.png" alt="Khaan dinosaur" style="width: 100%;">
-      <figcaption>
-        <b>Khaan</b> dinosaur picture
-      </figcaption>
-    </figure>
-
-  </div>
-  
+                // Loop array di dalam properti 'data'
+                hasil.data.forEach(user => {
+                    const li = document.createElement('li');
+                    li.textContent = `${user.nama} (${user.peran})`;
+                    listEl.appendChild(li);
+                });
+            })
+            .catch(error => {
+                console.error('Terjadi kesalahan:', error);
+                document.getElementById('daftar-user').textContent = 'Gagal memuat data.';
+            });
+    </script>
 </body>
 </html>
